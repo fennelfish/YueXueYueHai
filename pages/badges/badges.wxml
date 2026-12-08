@@ -1,0 +1,29 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">成就徽章</text>
+        <text class="page-subtitle">已解锁 {{earnedCount}} / {{badges.length}} 枚 · 坚持就有收获</text>
+    </view>
+
+    <!-- 进度卡 -->
+    <view class="card progress-card">
+        <view class="progress-head">
+            <text class="progress-title">收集进度</text>
+            <text class="progress-pct">{{percent}}%</text>
+        </view>
+        <view class="progress-track">
+            <view class="progress-fill" style="width:{{percent}}%"></view>
+        </view>
+    </view>
+
+    <!-- 徽章网格 -->
+    <view class="badge-grid">
+        <view class="badge-item {{item.isEarned ? 'earned' : 'locked'}}" wx:for="{{badges}}" wx:key="id">
+            <view class="badge-circle" style="background:{{item.color}}">
+                <text class="badge-icon">{{item.icon}}</text>
+            </view>
+            <text class="badge-name">{{item.name}}</text>
+            <text class="badge-desc">{{item.desc}}</text>
+            <text class="badge-status">{{item.isEarned ? '✓ 已解锁' : '未解锁'}}</text>
+        </view>
+    </view>
+</view>

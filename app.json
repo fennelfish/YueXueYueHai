@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/material/material",
+    "pages/translate/translate",
+    "pages/vocab/vocab",
+    "pages/profile/profile",
+    "pages/poster/poster",
+    "pages/badges/badges",
+    "pages/community/community",
+    "pages/plan/plan"
+  ],
+  "window": {
+    "navigationBarTitleText": "粤语跟读打卡",
+    "navigationBarBackgroundColor": "#FBF7F2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF7F2",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A9088",
+    "selectedColor": "#D1462F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "打卡" },
+      { "pagePath": "pages/material/material", "text": "素材" },
+      { "pagePath": "pages/translate/translate", "text": "翻译" },
+      { "pagePath": "pages/vocab/vocab", "text": "生词" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

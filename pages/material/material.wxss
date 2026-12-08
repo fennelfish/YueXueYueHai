@@ -1,0 +1,241 @@
+.tabs {
+    display: flex;
+    padding: 8rpx;
+    background: #F0E8E0;
+    border-radius: 20rpx;
+    margin-bottom: 28rpx;
+}
+
+.tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 76rpx;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    color: #8A8078;
+    font-weight: 600;
+}
+
+.tab.active {
+    background: #FFFFFF;
+    color: #D1402A;
+    box-shadow: 0 4rpx 14rpx rgba(90, 60, 40, 0.08);
+}
+
+.mat-card {
+    padding: 32rpx;
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 6rpx 20rpx rgba(90, 60, 40, 0.05);
+}
+
+.mat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mat-term {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #2B2724;
+}
+
+.mat-tag {
+    padding: 6rpx 18rpx;
+    background: #FBF1ED;
+    color: #D1402A;
+    font-size: 20rpx;
+    border-radius: 999rpx;
+}
+
+.mat-jp {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #D1402A;
+    font-family: "Courier New", monospace;
+}
+
+.mat-mean {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 28rpx;
+    color: #6B625B;
+    line-height: 1.5;
+}
+
+.drama-card {
+    border-left: 8rpx solid #E8573F;
+}
+
+.drama-show {
+    display: inline-block;
+    padding: 6rpx 18rpx;
+    background: #2B2724;
+    color: #F5D98B;
+    font-size: 22rpx;
+    border-radius: 8rpx;
+    margin-bottom: 18rpx;
+}
+
+.drama-quote {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #2B2724;
+    line-height: 1.6;
+}
+
+/* 展开详情 */
+.mat-detail {
+    margin-top: 24rpx;
+    padding: 24rpx;
+    background: #FBF7F2;
+    border-radius: 16rpx;
+}
+
+.detail-label {
+    font-size: 20rpx;
+    color: #A9A099;
+    margin-bottom: 10rpx;
+}
+
+.detail-example {
+    display: block;
+    font-size: 28rpx;
+    color: #4A423C;
+    line-height: 1.6;
+}
+
+.detail-example-jp {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #D1402A;
+    font-family: "Courier New", monospace;
+    line-height: 1.5;
+}
+
+.detail-actions {
+    display: flex;
+    margin-top: 20rpx;
+}
+
+.detail-btn {
+    padding: 12rpx 28rpx;
+    margin-right: 16rpx;
+    background: #FFFFFF;
+    border: 2rpx solid #E6D5C8;
+    border-radius: 999rpx;
+    font-size: 24rpx;
+    color: #6B625B;
+}
+
+.expand-hint {
+    margin-top: 20rpx;
+    text-align: center;
+    font-size: 22rpx;
+    color: #B5ACA4;
+}
+
+/* 自定义素材 */
+.add-entry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24rpx;
+    margin-bottom: 24rpx;
+    background: #FFF7F0;
+    border: 2rpx dashed #D1402A;
+    border-radius: 20rpx;
+    color: #D1402A;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.add-icon {
+    margin-right: 10rpx;
+    font-size: 30rpx;
+}
+
+.custom-card {
+    border: 1rpx solid #E8C9B8;
+}
+
+.detail-btn.danger {
+    color: #C0392B;
+}
+
+.form-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-panel {
+    width: 620rpx;
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    padding: 40rpx 32rpx 32rpx;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #3A2E28;
+    margin-bottom: 28rpx;
+}
+
+.form-hint {
+    text-align: center;
+    font-size: 22rpx;
+    color: #A08A7A;
+    margin: -12rpx 0 20rpx;
+}
+
+.form-input {
+    height: 84rpx;
+    padding: 0 20rpx;
+    margin-bottom: 20rpx;
+    background: #F7F2EC;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+}
+
+.form-actions {
+    display: flex;
+    margin-top: 10rpx;
+}
+
+.form-btn {
+    flex: 1;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    border-radius: 40rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.form-btn.cancel {
+    background: #F0EAE3;
+    color: #6E6259;
+    margin-right: 20rpx;
+}
+
+.form-btn.save {
+    background: #D1402A;
+    color: #FFFFFF;
+}

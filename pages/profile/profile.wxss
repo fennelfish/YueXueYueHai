@@ -1,0 +1,208 @@
+.user-card {
+    padding: 40rpx 32rpx;
+    background: linear-gradient(150deg, #E8573F 0%, #C1331F 100%);
+    border-radius: 28rpx;
+    color: #FFFFFF;
+    margin-bottom: 24rpx;
+    box-shadow: 0 12rpx 32rpx rgba(193, 51, 31, 0.24);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.avatar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 4rpx solid rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+}
+
+.avatar-emoji {
+    font-size: 64rpx;
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 28rpx;
+}
+
+.user-name {
+    font-size: 38rpx;
+    font-weight: 700;
+}
+
+.user-desc {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #FBE0D6;
+}
+
+.login-area {
+    margin-top: 32rpx;
+}
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80rpx;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    font-size: 28rpx;
+    border: 2rpx solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 20rpx;
+}
+
+.login-btn::after {
+    border: none;
+}
+
+.login-btn-icon {
+    margin-right: 12rpx;
+}
+
+.nickname-input {
+    height: 80rpx;
+    padding: 0 24rpx;
+    background: #FFFFFF;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+    color: #2B2724;
+    margin-bottom: 20rpx;
+}
+
+.confirm-login {
+    height: 80rpx;
+    line-height: 80rpx;
+    background: #FFFFFF;
+    color: #C1331F;
+    box-shadow: none;
+}
+
+.logout-area {
+    margin-top: 28rpx;
+    display: flex;
+    justify-content: center;
+}
+
+.logout-btn {
+    width: 360rpx;
+    height: 72rpx;
+    line-height: 68rpx;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 统计 */
+.stats-grid {
+    display: flex;
+    padding: 32rpx 0;
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 6rpx 20rpx rgba(90, 60, 40, 0.05);
+}
+
+.stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2rpx solid #F2ECE6;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-num {
+    font-size: 42rpx;
+    font-weight: 800;
+    color: #D1402A;
+}
+
+.stat-label {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #9A9088;
+}
+
+/* 菜单 */
+.menu-card {
+    padding: 8rpx 28rpx;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 30rpx 0;
+    border-bottom: 2rpx solid #F4EEE8;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-btn {
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+    line-height: normal;
+    padding: 30rpx 0;
+}
+
+.menu-btn::after {
+    border: none;
+}
+
+.menu-icon {
+    font-size: 40rpx;
+    margin-right: 24rpx;
+}
+
+.menu-text {
+    flex: 1;
+    font-size: 30rpx;
+    color: #2B2724;
+}
+
+.menu-arrow {
+    font-size: 40rpx;
+    color: #C9BFB6;
+}
+
+/* 关于 */
+.about-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40rpx 0;
+}
+
+.about-title {
+    font-size: 24rpx;
+    color: #B5ACA4;
+    margin-bottom: 12rpx;
+}
+
+.about-text {
+    font-size: 22rpx;
+    color: #B5ACA4;
+    line-height: 1.8;
+}

@@ -1,0 +1,52 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">学习规划</text>
+        <text class="page-subtitle">自己定哪几天学、几点提醒，写进手机日历</text>
+    </view>
+
+    <!-- 已保存的规划 -->
+    <view class="card plan-status" wx:if="{{hasPlan}}">
+        <view class="status-head">
+            <text class="status-icon">📅</text>
+            <text class="status-title">当前规划已加入日历</text>
+        </view>
+        <view class="status-line"><text class="status-key">学习日</text><text class="status-val">{{savedPlan.daysText}}</text></view>
+        <view class="status-line"><text class="status-key">提醒时间</text><text class="status-val">{{savedPlan.slotsText}}</text></view>
+        <view class="status-hint">想改计划？重新选好后点保存，新日程会继续加进日历。</view>
+        <view class="status-clear" bindtap="clearPlan">清空本地规划记录</view>
+    </view>
+
+    <!-- 星期选择 -->
+    <view class="card">
+        <view class="section-title">每周哪几天学</view>
+        <view class="quick-row">
+            <text class="quick-btn" bindtap="presetAll">每天</text>
+            <text class="quick-btn" bindtap="presetWorkday">工作日</text>
+            <text class="quick-btn" bindtap="presetWeekend">周末</text>
+            <text class="quick-btn" bindtap="clearDays">清空</text>
+        </view>
+        <view class="week-row">
+            <view class="week-item {{item.on ? 'on' : ''}}" wx:for="{{weekDays}}" wx:key="key" data-key="{{item.key}}" bindtap="toggleDay">
+                <text>{{item.label}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 提醒时段 -->
+    <view class="card">
+        <view class="section-title">每天几点提醒</view>
+        <view class="slot-list">
+            <view class="slot-item {{item.on ? 'on' : ''}}" wx:for="{{slots}}" wx:key="key" data-key="{{item.key}}" bindtap="toggleSlot">
+                <text class="slot-check">{{item.on ? '✓' : ''}}</text>
+                <text>{{item.label}}</text>
+            </view>
+        </view>
+        <view class="tip-box">可多选。选哪几个时段，每个学习日就会在那些时间点各提醒一次。</view>
+    </view>
+
+    <button class="primary-btn save-btn" bindtap="savePlan" disabled="{{saving}}">{{saving ? '正在写入…' : '保存到手机日历'}}</button>
+
+    <view class="note-box">
+        说明：微信只支持小程序往手机日历「添加」日程，不支持删除。所以取消某天后，旧日程需要在手机自带日历里手动删一下；日期排错了重新保存即可，不影响继续打卡。
+    </view>
+</view>

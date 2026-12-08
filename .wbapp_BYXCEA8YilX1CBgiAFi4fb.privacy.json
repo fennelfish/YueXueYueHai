@@ -1,0 +1,9 @@
+[
+  { "UserInfo": "设置社区发帖昵称和头像" },
+  { "Album": "选择打卡海报或照片发布到社区" },
+  { "AlbumWriteOnly": "保存打卡海报到相册" },
+  { "CalendarWriteOnly": "把每日打卡提醒加入手机日历" },
+  { "Record": "录制每日跟读发音" },
+  { "Clipboard": "复制俚语和粤拼到剪贴板" },
+  { "EXUserPublishContent": "发布打卡照片和文字到社区" }
+]

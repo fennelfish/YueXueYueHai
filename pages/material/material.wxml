@@ -1,0 +1,81 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">素材库</text>
+        <text class="page-subtitle">地道俚语与港剧经典台词，边看边学</text>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tabs">
+        <view class="tab {{activeTab === 'slang' ? 'active' : ''}}" data-tab="slang" bindtap="switchTab">
+            <text>粤语俚语</text>
+        </view>
+        <view class="tab {{activeTab === 'drama' ? 'active' : ''}}" data-tab="drama" bindtap="switchTab">
+            <text>港剧经典</text>
+        </view>
+    </view>
+
+    <!-- 俚语列表 -->
+    <view wx:if="{{activeTab === 'slang'}}">
+        <view class="add-entry" bindtap="openForm">
+            <text class="add-icon">＋</text>
+            <text>添加我的素材（自己丰富素材库）</text>
+        </view>
+
+        <view class="mat-card {{item.custom ? 'custom-card' : ''}}" wx:for="{{slangList}}" wx:key="id" data-item="{{item}}" bindtap="expandItem">
+            <view class="mat-head">
+                <text class="mat-term">{{item.term}}</text>
+                <text class="mat-tag">{{item.tag}}</text>
+            </view>
+            <text class="mat-jp">{{item.jyutping}}</text>
+            <text class="mat-mean">{{item.mean}}</text>
+
+            <view class="mat-detail" wx:if="{{expandedId === item.id}}">
+                <view class="detail-label">例句</view>
+                <text class="detail-example">{{item.example}}</text>
+                <text class="detail-example-jp">{{item.exampleJyutping}}</text>
+                <view class="detail-actions">
+                    <view class="detail-btn" data-item="{{item}}" catchtap="addToVocab">+ 收藏生词</view>
+                    <view class="detail-btn" data-item="{{item}}" catchtap="copyItem">复制</view>
+                    <view class="detail-btn danger" wx:if="{{item.custom}}" data-item="{{item}}" catchtap="deleteCustom">删除</view>
+                </view>
+            </view>
+            <view class="expand-hint">{{expandedId === item.id ? '收起 ▴' : '展开例句 ▾'}}</view>
+        </view>
+    </view>
+
+    <!-- 港剧列表 -->
+    <view wx:else>
+        <view class="mat-card drama-card" wx:for="{{dramaQuotes}}" wx:key="id" data-item="{{item}}" bindtap="expandItem">
+            <view class="drama-show">《{{item.show}}》</view>
+            <text class="drama-quote">「{{item.quote}}」</text>
+            <text class="mat-jp">{{item.jyutping}}</text>
+
+            <view class="mat-detail" wx:if="{{expandedId === item.id}}">
+                <view class="detail-label">普通话</view>
+                <text class="detail-example">{{item.mandarin}}</text>
+                <view class="detail-actions">
+                    <view class="detail-btn" data-item="{{item}}" catchtap="addToVocab">+ 收藏生词</view>
+                    <view class="detail-btn" data-item="{{item}}" catchtap="copyItem">复制</view>
+                </view>
+            </view>
+            <view class="expand-hint">{{expandedId === item.id ? '收起 ▴' : '展开台词释义 ▾'}}</view>
+        </view>
+    </view>
+
+    <!-- 自定义素材表单 -->
+    <view class="form-mask" wx:if="{{showForm}}" catchtap="closeForm">
+        <view class="form-panel" catchtap="noop">
+            <view class="form-title">添加自定义素材</view>
+            <view class="form-hint">只填词语即可，粤拼和例句会自动生成（也可以自己改）</view>
+            <input class="form-input" placeholder="词语（必填）" value="{{form.term}}" bindinput="onInput" data-field="term" />
+            <input class="form-input" placeholder="粤拼（留空自动生成），如：ceoi1 seoi2" value="{{form.jyutping}}" bindinput="onInput" data-field="jyutping" />
+            <input class="form-input" placeholder="意思（选填）" value="{{form.mean}}" bindinput="onInput" data-field="mean" />
+            <input class="form-input" placeholder="例句（留空自动生成）" value="{{form.example}}" bindinput="onInput" data-field="example" />
+            <input class="form-input" placeholder="例句粤拼（自动生成）" value="{{form.exampleJyutping}}" bindinput="onInput" data-field="exampleJyutping" />
+            <view class="form-actions">
+                <view class="form-btn cancel" bindtap="closeForm">取消</view>
+                <view class="form-btn save" bindtap="saveCustom">保存到素材库</view>
+            </view>
+        </view>
+    </view>
+</view>

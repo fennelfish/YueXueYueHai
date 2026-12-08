@@ -1,0 +1,127 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">打卡社区</text>
+        <text class="page-subtitle">看看大家的粤语学习日常，一起坚持</text>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="publish-entry" bindtap="goPublish">
+        <text class="publish-icon">✏️</text>
+        <text>发布打卡动态</text>
+        <text class="publish-arrow">→</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="state-box" wx:if="{{loading}}">
+        <text>正在加载社区动态…</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="state-box" wx:elif="{{posts.length === 0}}">
+        <text class="state-emoji">🌱</text>
+        <text>还没有人发布动态</text>
+        <text class="state-sub">来做第一个分享打卡照片的人吧</text>
+    </view>
+
+    <!-- 动态列表 -->
+    <view class="feed">
+        <view class="post-card" wx:for="{{posts}}" wx:key="id">
+            <view class="post-head">
+                <image class="avatar" src="{{item.avatarUrl}}" wx:if="{{item.avatarUrl}}" />
+                <view class="avatar avatar-fallback" wx:else>
+                    <text>{{item.ownerName}}</text>
+                </view>
+                <view class="post-meta">
+                    <text class="post-name">{{item.ownerName}}</text>
+                    <text class="post-time">{{item.createdText}}</text>
+                </view>
+                <view class="streak-tag" wx:if="{{item.streak > 0}}">
+                    <text>连续 {{item.streak}} 天</text>
+                </view>
+            </view>
+
+            <text class="post-content" wx:if="{{item.content}}">{{item.content}}</text>
+            <view class="lesson-line" wx:if="{{item.lessonText}}">
+                <text class="lesson-quote">「{{item.lessonText}}」</text>
+            </view>
+
+            <view class="post-image-wrap" wx:if="{{item.imagePath || item.imageData}}">
+                <image class="post-image" src="{{item.localImage}}" mode="widthFix" wx:if="{{item.localImage}}" bindtap="previewImage" data-url="{{item.localImage}}" />
+                <view class="image-placeholder" wx:elif="{{item.imageFailed}}">
+                    <text>图片加载失败</text>
+                </view>
+                <view class="image-placeholder" wx:else>
+                    <text>图片加载中…</text>
+                </view>
+            </view>
+
+            <view class="post-actions">
+                <view class="action-btn {{item.liked ? 'liked' : ''}}" bindtap="onLike" data-id="{{item.id}}">
+                    <text>{{item.liked ? '❤️' : '🤍'}}</text>
+                    <text>{{item.likeCount}}</text>
+                </view>
+                <view class="action-btn" bindtap="openComments" data-id="{{item.id}}">
+                    <text>💬</text>
+                    <text>评论{{item.commentCount > 0 ? ' ' + item.commentCount : ''}}</text>
+                </view>
+                <view class="action-btn danger" wx:if="{{item.mine}}" bindtap="onDelete" data-id="{{item.id}}">
+                    <text>删除</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 发布表单弹层 -->
+    <view class="compose-mask" wx:if="{{showCompose}}" catchtap="closeCompose">
+        <view class="compose-panel" catchtap="noop">
+            <view class="compose-title">发布打卡动态</view>
+            <textarea class="compose-input" placeholder="写点今天的粤语学习心得吧（文字即可发布）" value="{{composeText}}" bindinput="onComposeInput" maxlength="200" />
+            <!-- 图片选填 -->
+            <view class="compose-image-wrap" wx:if="{{composeImage}}">
+                <image class="compose-image" src="{{composeImage}}" mode="widthFix" />
+                <view class="compose-image-del" bindtap="removeImage">×</view>
+            </view>
+            <view class="compose-addpic" bindtap="pickImage" wx:else>
+                <text class="addpic-icon">🖼️</text>
+                <text>添加打卡图片（选填）</text>
+            </view>
+            <view class="compose-actions">
+                <view class="compose-btn cancel" bindtap="closeCompose">取消</view>
+                <view class="compose-btn save" bindtap="submitPost">发布</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 评论弹层 -->
+    <view class="compose-mask" wx:if="{{showComments}}" catchtap="closeComments">
+        <view class="comment-panel" catchtap="noop2">
+            <view class="compose-title">评论 · {{commentPostName}}</view>
+            <scroll-view class="comment-list" scroll-y>
+                <view class="state-box" wx:if="{{commentLoading}}">
+                    <text>评论加载中…</text>
+                </view>
+                <view class="comment-empty" wx:elif="{{comments.length === 0}}">
+                    <text>还没有评论，来说第一句吧</text>
+                </view>
+                <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+                    <image class="comment-avatar" src="{{item.avatarUrl}}" wx:if="{{item.avatarUrl}}" />
+                    <view class="comment-avatar comment-avatar-fallback" wx:else>
+                        <text>{{item.ownerName}}</text>
+                    </view>
+                    <view class="comment-body">
+                        <view class="comment-meta">
+                            <text class="comment-name">{{item.ownerName}}</text>
+                            <text class="comment-time">{{item.createdText}}</text>
+                        </view>
+                        <text class="comment-text">{{item.content}}</text>
+                    </view>
+                    <view class="comment-del" wx:if="{{item.mine}}" bindtap="onDeleteComment" data-id="{{item.id}}">×</view>
+                </view>
+            </scroll-view>
+            <view class="comment-input-row">
+                <input class="comment-input" placeholder="说点什么…" value="{{commentText}}" bindinput="onCommentInput" maxlength="200" confirm-type="send" bindconfirm="submitComment" />
+                <view class="comment-send" bindtap="submitComment">发送</view>
+            </view>
+        </view>
+    </view>
+</view>

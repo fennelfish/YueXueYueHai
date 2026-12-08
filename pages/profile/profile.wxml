@@ -1,0 +1,89 @@
+<view class="page">
+    <!-- 用户卡 -->
+    <view class="user-card">
+        <view class="user-info">
+            <view class="avatar-wrap">
+                <image wx:if="{{profile.avatarUrl}}" class="avatar-img" src="{{profile.avatarUrl}}"></image>
+                <text wx:else class="avatar-emoji">😊</text>
+            </view>
+            <view class="user-text">
+                <text class="user-name">{{profile.loggedIn ? profile.nickname : '点击登录'}}</text>
+                <text class="user-desc">{{profile.loggedIn ? '一起坚持学粤语 ✨' : '登录后同步你的学习成果'}}</text>
+            </view>
+        </view>
+
+        <!-- 登录区（未登录时用微信头像昵称能力） -->
+        <view class="login-area" wx:if="{{!profile.loggedIn}}">
+            <button class="login-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+                <text class="login-btn-icon">👤</text>
+                <text>获取微信头像</text>
+            </button>
+            <input class="nickname-input" type="nickname" placeholder="输入微信昵称" bindchange="onNicknameChange" bindinput="onNicknameInput" value="{{draftNickname}}" />
+            <button class="primary-btn confirm-login" bindtap="doLogin">登录</button>
+        </view>
+        <view class="logout-area" wx:else>
+            <button class="ghost-btn logout-btn" bindtap="doLogout">退出登录</button>
+        </view>
+    </view>
+
+    <!-- 学习数据 -->
+    <view class="stats-grid">
+        <view class="stat-item">
+            <text class="stat-num">{{stats.totalCheckins}}</text>
+            <text class="stat-label">累计打卡</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num">{{streak}}</text>
+            <text class="stat-label">连续天数</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num">{{vocabCount}}</text>
+            <text class="stat-label">生词收藏</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num">{{earnedCount}}</text>
+            <text class="stat-label">成就徽章</text>
+        </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="menu-card card">
+        <view class="menu-item" bindtap="goCommunity">
+            <text class="menu-icon">👥</text>
+            <text class="menu-text">打卡社区</text>
+            <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goPlan">
+            <text class="menu-icon">📅</text>
+            <text class="menu-text">学习规划 · 定哪天学</text>
+            <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goBadges">
+            <text class="menu-icon">🏆</text>
+            <text class="menu-text">成就徽章</text>
+            <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goPoster">
+            <text class="menu-icon">🖼️</text>
+            <text class="menu-text">打卡海报</text>
+            <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goVocab">
+            <text class="menu-icon">📖</text>
+            <text class="menu-text">我的生词本</text>
+            <text class="menu-arrow">›</text>
+        </view>
+        <button class="menu-item menu-btn" open-type="share">
+            <text class="menu-icon">📤</text>
+            <text class="menu-text">分享给朋友</text>
+            <text class="menu-arrow">›</text>
+        </button>
+    </view>
+
+    <!-- 关于 -->
+    <view class="about-card">
+        <text class="about-title">关于</text>
+        <text class="about-text">粤语跟读打卡 · 用坚持解锁地道粤语</text>
+        <text class="about-text">当前为本地体验版，数据保存在本机</text>
+    </view>
+</view>

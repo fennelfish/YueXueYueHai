@@ -1,0 +1,10 @@
+# 依赖包（体积大，可从 package.json 重建）
+node_modules/
+
+# 微信开发者工具本地私有配置（含本机路径，不应上传）
+project.private.config.json
+
+# 系统 / 编辑器杂项
+.DS_Store
+Thumbs.db
+*.log

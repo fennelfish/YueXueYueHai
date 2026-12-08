@@ -1,0 +1,164 @@
+.search-box {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 28rpx;
+    background: #FFFFFF;
+    border-radius: 20rpx;
+    margin-bottom: 28rpx;
+    box-shadow: 0 6rpx 20rpx rgba(90, 60, 40, 0.05);
+}
+
+.search-icon {
+    font-size: 28rpx;
+    margin-right: 16rpx;
+}
+
+.search-input {
+    flex: 1;
+    font-size: 28rpx;
+    color: #2B2724;
+}
+
+.search-clear {
+    font-size: 26rpx;
+    color: #A9A099;
+    padding: 0 8rpx;
+}
+
+.vocab-list {
+    margin-bottom: 28rpx;
+}
+
+.vocab-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28rpx 32rpx;
+    background: #FFFFFF;
+    border-radius: 20rpx;
+    margin-bottom: 16rpx;
+    box-shadow: 0 6rpx 20rpx rgba(90, 60, 40, 0.05);
+}
+
+.vocab-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.vocab-text {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #2B2724;
+}
+
+.vocab-jp {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #D1402A;
+    font-family: "Courier New", monospace;
+}
+
+.vocab-mean {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #8A8078;
+}
+
+.vocab-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.vocab-source {
+    font-size: 20rpx;
+    color: #B5ACA4;
+    margin-bottom: 16rpx;
+}
+
+.vocab-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: #FBF1ED;
+    font-size: 30rpx;
+}
+
+.add-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2rpx dashed #E0CFC2;
+    background: transparent;
+    box-shadow: none;
+    padding: 32rpx;
+}
+
+.add-plus {
+    font-size: 40rpx;
+    color: #D1402A;
+    margin-right: 12rpx;
+}
+
+.add-text {
+    font-size: 28rpx;
+    color: #D1402A;
+    font-weight: 600;
+}
+
+/* 弹层 */
+.modal-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(43, 39, 36, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    width: 600rpx;
+    padding: 40rpx;
+    background: #FFFFFF;
+    border-radius: 28rpx;
+}
+
+.modal-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    margin-bottom: 28rpx;
+    text-align: center;
+}
+
+.modal-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 84rpx;
+    padding: 0 24rpx;
+    margin-bottom: 20rpx;
+    background: #FBF7F2;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+}
+
+.modal-actions {
+    display: flex;
+    margin-top: 12rpx;
+}
+
+.modal-btn {
+    flex: 1;
+    height: 80rpx;
+    line-height: 76rpx;
+    margin: 0 8rpx;
+    font-size: 28rpx;
+}

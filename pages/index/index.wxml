@@ -1,0 +1,109 @@
+<view class="page">
+    <!-- 顶部问候 + 连续天数 -->
+    <view class="hero">
+        <view class="hero-left">
+            <text class="hero-eyebrow">每日跟读 · 粤语爱上口</text>
+            <text class="hero-title">{{greeting}}</text>
+            <text class="hero-date">{{todayText}}</text>
+        </view>
+        <view class="streak-box">
+            <text class="streak-num">{{streak}}</text>
+            <text class="streak-label">连续打卡</text>
+        </view>
+    </view>
+
+    <!-- 打卡日历条 -->
+    <view class="card cal-card">
+        <view class="cal-head">
+            <text class="cal-title">最近 7 天</text>
+            <text class="cal-hint">累计 {{totalCheckins}} 天</text>
+        </view>
+        <view class="cal-row">
+            <view class="cal-day {{item.done ? 'done' : ''}} {{item.isToday ? 'today' : ''}}" wx:for="{{weekDays}}" wx:key="key">
+                <text class="cal-week">{{item.week}}</text>
+                <view class="cal-dot">
+                    <text wx:if="{{item.done}}">✓</text>
+                    <text wx:else>{{item.day}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 今日课程卡片 -->
+    <view class="lesson-card">
+        <view class="lesson-top">
+            <text class="scene-tag">{{lesson.scene}}</text>
+            <text class="lesson-id">今日第 {{lessonNo}} 句 · 全年 369 句不重复</text>
+        </view>
+
+        <text class="lesson-cantonese">{{lesson.cantonese}}</text>
+
+        <!-- 粤拼展示，可切换 -->
+        <view class="jyutping-box {{showJyutping ? '' : 'hidden'}}">
+            <text class="jyutping-label">粤拼</text>
+            <text class="jyutping-text">{{lesson.jyutping}}</text>
+        </view>
+        <view class="jyutping-toggle" bindtap="toggleJyutping">
+            <text>{{showJyutping ? '隐藏粤拼' : '显示粤拼'}}</text>
+            <text class="toggle-arrow">{{showJyutping ? '▴' : '▾'}}</text>
+        </view>
+
+        <view class="divider"></view>
+
+        <text class="mandarin-label">普通话意思</text>
+        <text class="lesson-mandarin">{{lesson.mandarin}}</text>
+
+        <!-- 生词速记 -->
+        <view class="words-block">
+            <text class="words-title">本课生词 · 点按加入生词本</text>
+            <view class="word-chips">
+                <view class="word-chip" wx:for="{{lesson.words}}" wx:key="text" data-word="{{item}}" bindtap="addWord">
+                    <text class="word-chip-cant">{{item.text}}</text>
+                    <text class="word-chip-jp">{{item.jyutping}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 录音跟读区 -->
+    <view class="card record-card">
+        <view class="record-head">
+            <text class="section-title">跟读录音</text>
+            <text class="record-timer">{{recordTime}}</text>
+        </view>
+        <text class="record-tip">{{recordTip}}</text>
+
+        <view class="record-ctrl">
+            <view class="record-main {{recording ? 'recording' : ''}}" bindtap="toggleRecord">
+                <text class="mic-icon">{{recording ? '⏹' : '🎤'}}</text>
+                <text class="mic-label">{{recording ? '停止录音' : '按住区开始录音'}}</text>
+            </view>
+            <view class="play-own {{hasRecording ? '' : 'disabled'}}" bindtap="playOwn">
+                <text class="play-icon">▶️</text>
+                <text class="play-label">试听</text>
+            </view>
+        </view>
+
+        <view class="wave" wx:if="{{recording}}">
+            <view class="wave-bar" wx:for="{{waveBars}}" wx:key="*this" style="height:{{item}}rpx"></view>
+        </view>
+    </view>
+
+    <!-- 完成打卡按钮 -->
+    <button class="primary-btn checkin-btn" bindtap="doCheckin" disabled="{{checkedInToday}}">
+        {{checkedInToday ? '今日已打卡 ✓' : '完成今日打卡'}}
+    </button>
+    <view class="poster-entry" bindtap="goPoster" wx:if="{{checkedInToday}}">
+        <text>生成打卡海报分享给朋友 →</text>
+    </view>
+
+    <!-- 学习规划：随时可进入，规划哪几天学、几点提醒 -->
+    <view class="calendar-entry done" bindtap="goPlan" wx:if="{{planSummary}}">
+        <text class="cal-icon">📅</text>
+        <text>学习规划：{{planSummary}} · 点此修改</text>
+    </view>
+    <view class="calendar-entry" bindtap="goPlan" wx:else>
+        <text class="cal-icon">📅</text>
+        <text>学习规划 · 定哪几天学、几点提醒</text>
+    </view>
+</view>

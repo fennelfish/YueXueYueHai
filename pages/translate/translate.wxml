@@ -1,0 +1,64 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">普粤翻译</text>
+        <text class="page-subtitle">输入普通话，一键转换成地道粤语表达</text>
+    </view>
+
+    <!-- 输入卡 -->
+    <view class="card input-card">
+        <view class="lang-row">
+            <text class="lang-tag from">普通话</text>
+            <view class="swap" bindtap="clearAll">
+                <text>清空</text>
+            </view>
+            <text class="lang-tag to">粤语</text>
+        </view>
+        <textarea
+            class="input-area"
+            placeholder="例如：早上好，你吃饭了吗？"
+            value="{{inputText}}"
+            bindinput="onInput"
+            maxlength="200"
+            auto-height
+        />
+        <view class="input-foot">
+            <text class="char-count">{{inputText.length}}/200</text>
+            <button class="primary-btn trans-btn" bindtap="doTranslate" disabled="{{!inputText}}">翻译</button>
+        </view>
+    </view>
+
+    <!-- 快捷短语 -->
+    <view class="quick-block">
+        <text class="quick-title">试试这些常用语</text>
+        <view class="quick-chips">
+            <view class="quick-chip" wx:for="{{quickPhrases}}" wx:key="*this" data-text="{{item}}" bindtap="usePhrase">{{item}}</view>
+        </view>
+    </view>
+
+    <!-- 结果卡 -->
+    <view class="card result-card" wx:if="{{result.cantonese}}">
+        <view class="result-head">
+            <text class="result-label">粤语结果</text>
+            <text class="result-note">{{result.note}}</text>
+        </view>
+        <text class="result-cant">{{result.cantonese}}</text>
+        <view class="result-jp-box">
+            <text class="result-jp">{{result.jyutping}}</text>
+        </view>
+
+        <view class="result-actions">
+            <button class="ghost-btn act-btn" bindtap="copyResult">复制</button>
+            <button class="ghost-btn act-btn" bindtap="speakResult">🔊 发音</button>
+            <button class="ghost-btn act-btn" bindtap="saveWord">+ 生词本</button>
+        </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-box" wx:else>
+        <text class="empty-icon">🗣️</text>
+        <text class="empty-title">输入内容开始翻译</text>
+        <text class="empty-desc">支持常用短语与逐词转换，离线也能用</text>
+    </view>
+
+    <view class="disclaimer">* 本地词典辅助翻译，结果仅供参考学习</view>
+</view>

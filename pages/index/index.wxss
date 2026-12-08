@@ -1,0 +1,443 @@
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+    padding: 8rpx 8rpx 0;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-eyebrow {
+    font-size: 22rpx;
+    color: #D1402A;
+    font-weight: 600;
+    letter-spacing: 2rpx;
+}
+
+.hero-title {
+    margin-top: 10rpx;
+    font-size: 42rpx;
+    font-weight: 700;
+    color: #2B2724;
+}
+
+.hero-date {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #9A9088;
+}
+
+.streak-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 150rpx;
+    height: 150rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FBE0D6 0%, #F7CDBE 100%);
+    border: 4rpx solid #FFFFFF;
+    box-shadow: 0 8rpx 24rpx rgba(209, 64, 42, 0.14);
+}
+
+.streak-num {
+    font-size: 56rpx;
+    font-weight: 800;
+    color: #D1402A;
+    line-height: 1;
+}
+
+.streak-label {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    color: #A6523E;
+}
+
+/* 日历条 */
+.cal-card {
+    padding: 28rpx 28rpx 32rpx;
+}
+
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+}
+
+.cal-title {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.cal-hint {
+    font-size: 22rpx;
+    color: #9A9088;
+}
+
+.cal-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 78rpx;
+}
+
+.cal-week {
+    font-size: 22rpx;
+    color: #9A9088;
+    margin-bottom: 12rpx;
+}
+
+.cal-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    background: #F4EFE9;
+    color: #A9A099;
+    font-size: 24rpx;
+}
+
+.cal-day.done .cal-dot {
+    background: #D1402A;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.cal-day.today .cal-dot {
+    border: 4rpx solid #F0A48C;
+}
+
+/* 课程卡片 */
+.lesson-card {
+    box-sizing: border-box;
+    padding: 40rpx 36rpx;
+    background: linear-gradient(160deg, #FFFFFF 0%, #FDF6F1 100%);
+    border: 2rpx solid #F3E4DA;
+    border-radius: 32rpx;
+    margin-bottom: 28rpx;
+    box-shadow: 0 10rpx 36rpx rgba(120, 70, 40, 0.08);
+}
+
+.lesson-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+}
+
+.scene-tag {
+    display: inline-block;
+    padding: 8rpx 22rpx;
+    background: #D1402A;
+    color: #FFFFFF;
+    font-size: 22rpx;
+    border-radius: 999rpx;
+}
+
+.lesson-id {
+    font-size: 22rpx;
+    color: #A9A099;
+}
+
+.lesson-cantonese {
+    display: block;
+    font-size: 46rpx;
+    font-weight: 700;
+    color: #2B2724;
+    line-height: 1.5;
+    letter-spacing: 2rpx;
+}
+
+.jyutping-box {
+    margin-top: 22rpx;
+    padding: 22rpx 24rpx;
+    background: #FBF1ED;
+    border-left: 6rpx solid #E8573F;
+    border-radius: 12rpx;
+    transition: all 0.2s;
+}
+
+.jyutping-box.hidden {
+    display: none;
+}
+
+.jyutping-label {
+    display: block;
+    font-size: 20rpx;
+    color: #D1402A;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+}
+
+.jyutping-text {
+    display: block;
+    font-size: 28rpx;
+    color: #7A4A3C;
+    line-height: 1.6;
+    font-family: "Courier New", monospace;
+}
+
+.jyutping-toggle {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+    font-size: 24rpx;
+    color: #D1402A;
+}
+
+.toggle-arrow {
+    margin-left: 8rpx;
+}
+
+.divider {
+    height: 2rpx;
+    background: #EFE6DE;
+    margin: 32rpx 0;
+}
+
+.mandarin-label {
+    display: block;
+    font-size: 22rpx;
+    color: #A9A099;
+    margin-bottom: 10rpx;
+}
+
+.lesson-mandarin {
+    display: block;
+    font-size: 30rpx;
+    color: #5A524C;
+    line-height: 1.6;
+}
+
+.audio-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30rpx;
+    padding: 20rpx;
+    background: #FFFFFF;
+    border: 2rpx solid #E8573F;
+    color: #D1402A;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.audio-btn::after {
+    border: none;
+}
+
+.audio-icon {
+    margin-right: 12rpx;
+    font-size: 30rpx;
+}
+
+.words-block {
+    margin-top: 32rpx;
+}
+
+.words-title {
+    display: block;
+    font-size: 22rpx;
+    color: #A9A099;
+    margin-bottom: 16rpx;
+}
+
+.word-chips {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.word-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14rpx 22rpx;
+    margin: 0 16rpx 16rpx 0;
+    background: #FFFFFF;
+    border: 2rpx solid #F0E4DA;
+    border-radius: 16rpx;
+}
+
+.word-chip-cant {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #2B2724;
+}
+
+.word-chip-jp {
+    margin-top: 6rpx;
+    font-size: 20rpx;
+    color: #D1402A;
+    font-family: "Courier New", monospace;
+}
+
+/* 录音区 */
+.record-card {
+    padding: 32rpx;
+}
+
+.record-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.record-timer {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #D1402A;
+    font-family: "Courier New", monospace;
+}
+
+.record-tip {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: #9A9088;
+    line-height: 1.5;
+}
+
+.record-ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32rpx;
+}
+
+.record-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 220rpx;
+    height: 220rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8573F 0%, #D1402A 100%);
+    box-shadow: 0 10rpx 30rpx rgba(209, 64, 42, 0.3);
+}
+
+.record-main.recording {
+    background: linear-gradient(135deg, #F26A55 0%, #B93320 100%);
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+.mic-icon {
+    font-size: 60rpx;
+}
+
+.mic-label {
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.play-own {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130rpx;
+    height: 130rpx;
+    margin-left: 60rpx;
+    border-radius: 50%;
+    background: #FBF1ED;
+    border: 2rpx solid #F0CFC4;
+}
+
+.play-own.disabled {
+    opacity: 0.45;
+}
+
+.play-icon {
+    font-size: 44rpx;
+}
+
+.play-label {
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: #D1402A;
+}
+
+.wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80rpx;
+    margin-top: 28rpx;
+}
+
+.wave-bar {
+    width: 8rpx;
+    margin: 0 4rpx;
+    border-radius: 8rpx;
+    background: #E8573F;
+    opacity: 0.7;
+}
+
+/* 打卡按钮 */
+.checkin-btn {
+    margin-top: 8rpx;
+    width: 100%;
+    height: 96rpx;
+    line-height: 96rpx;
+}
+
+.poster-entry {
+    margin-top: 24rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #D1402A;
+    font-weight: 600;
+}
+
+/* 手机日历提醒入口 */
+.calendar-entry {
+    margin-top: 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26rpx;
+    color: #8C6E5D;
+}
+
+.calendar-entry.done {
+    color: #3E8E5A;
+}
+
+.calendar-entry.retry {
+    color: #C77B2B;
+}
+
+.calendar-entry.checked {
+    color: #B06A3B;
+}
+
+.cal-icon {
+    margin-right: 8rpx;
+    font-size: 28rpx;
+}

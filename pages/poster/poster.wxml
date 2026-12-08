@@ -1,0 +1,23 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">打卡海报</text>
+        <text class="page-subtitle">生成专属学习海报，分享你的坚持</text>
+    </view>
+
+    <!-- 海报画布 -->
+    <view class="poster-wrap">
+        <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="poster-actions">
+        <button class="primary-btn save-btn" bindtap="savePoster">保存到相册</button>
+        <button class="ghost-btn community-btn" bindtap="goCommunity">发布到社区</button>
+        <button class="ghost-btn share-btn" open-type="share">分享给朋友</button>
+    </view>
+
+    <view class="tip-card">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">保存后可发到朋友圈或微信群，邀请朋友一起学粤语、坚持每日打卡。</text>
+    </view>
+</view>

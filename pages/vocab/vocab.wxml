@@ -1,0 +1,60 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">生词本</text>
+        <text class="page-subtitle">已收藏 {{list.length}} 个粤语词 · 长按词条可删除</text>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索粤语词、粤拼或释义" value="{{keyword}}" bindinput="onSearch" />
+        <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+    </view>
+
+    <!-- 列表 -->
+    <view class="vocab-list" wx:if="{{displayList.length > 0}}">
+        <view class="vocab-item" wx:for="{{displayList}}" wx:key="id" data-item="{{item}}" bindlongpress="onLongPress">
+            <view class="vocab-main">
+                <text class="vocab-text">{{item.text}}</text>
+                <text class="vocab-jp">{{item.jyutping}}</text>
+                <text class="vocab-mean" wx:if="{{item.mean}}">{{item.mean}}</text>
+            </view>
+            <view class="vocab-side">
+                <text class="vocab-source">{{item.source}}</text>
+                <view class="vocab-play" data-item="{{item}}" catchtap="playWord">🔊</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="empty-box" wx:elif="{{!keyword}}">
+        <text class="empty-icon">📖</text>
+        <text class="empty-title">生词本还是空的</text>
+        <text class="empty-desc">在跟读、翻译或素材库里点按生词，\n就能收藏到这里随时复习</text>
+    </view>
+    <view class="empty-box" wx:else>
+        <text class="empty-icon">🔎</text>
+        <text class="empty-title">没有找到相关生词</text>
+        <text class="empty-desc">换个关键词试试</text>
+    </view>
+
+    <!-- 新增入口 -->
+    <view class="add-card card" bindtap="showAddModal">
+        <text class="add-plus">＋</text>
+        <text class="add-text">手动添加生词</text>
+    </view>
+
+    <!-- 新增弹层 -->
+    <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+        <view class="modal" catchtap="noop">
+            <text class="modal-title">添加生词</text>
+            <input class="modal-input" placeholder="粤语词（必填）" data-field="text" bindinput="onModalInput" value="{{form.text}}" />
+            <input class="modal-input" placeholder="粤拼" data-field="jyutping" bindinput="onModalInput" value="{{form.jyutping}}" />
+            <input class="modal-input" placeholder="释义" data-field="mean" bindinput="onModalInput" value="{{form.mean}}" />
+            <view class="modal-actions">
+                <button class="ghost-btn modal-btn" bindtap="hideModal">取消</button>
+                <button class="primary-btn modal-btn" bindtap="confirmAdd">保存</button>
+            </view>
+        </view>
+    </view>
+</view>
